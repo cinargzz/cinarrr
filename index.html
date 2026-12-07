@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLASH KUTUSU - En Kral 2000'ler Flash Oyun Portalı!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="crt-overlay" class="crt-overlay hidden"></div>
+
+  <!-- Üst Kayan Yazı -->
+  <div class="top-marquee">
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      ★ FLASH KUTUSU'NA HOŞ GELDİNİZ! ★ YENİ OYUN EKLENDİ: BAD ICE-CREAM 2 (ORİJİNAL SWF &amp; Ruffle Desteği + Tarayıcı Sürümü)! ★ Ateş ve Su (2 Kişilik)! ★ Teneffüslerin Vazgeçilmezi! ★
+    </marquee>
+  </div>
+
+  <!-- Ana Portal Kabuğu -->
+  <div class="portal-wrapper">
+    <!-- Banner / Header -->
+    <header class="portal-header">
+      <div class="logo-box">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">
+          <h1>FLASH <span>KUTUSU</span></h1>
+          <p>Türkiye'nin #1 Bedava Oyun Sitesi (2006 - 2026)</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Oyun ara (örn: Bad Ice Cream, Ateş ve Su)..." />
+          <button id="searchBtn">ARA</button>
+        </div>
+        <div class="retro-toggles">
+          <button id="crtToggle" class="retro-btn" title="Eski Tüplü Monitör Efekti">📺 CRT Modu: KAPALI</button>
+          <button id="soundToggle" class="retro-btn active" title="Portal Ses Efektleri">🔊 Ses: AÇIK</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kategori Menüsü -->
+    <nav class="category-bar" id="categoryBar">
+      <button class="cat-btn active" data-cat="hepsi">🔥 Tüm Oyunlar (6)</button>
+      <button class="cat-btn" data-cat="ikikisilik">👥 2 Kişilik Oyunlar</button>
+      <button class="cat-btn" data-cat="aksiyon">💥 Aksiyon &amp; Uzay</button>
+      <button class="cat-btn" data-cat="araba">🏎️ Araba &amp; Yarış</button>
+      <button class="cat-btn" data-cat="beceri">🎯 Beceri &amp; Refleks</button>
+      <button class="cat-btn" data-cat="klasik">🕹️ Klasik Atari</button>
+    </nav>
+
+    <!-- Ana İçerik Düzeni -->
+    <main class="main-grid">
+      <!-- Sol Sidebar: İstatistik & Rekorlar -->
+      <aside class="sidebar">
+        <div class="box-panel">
+          <div class="panel-header">🏆 EN YÜKSEK SKORLAR</div>
+          <div class="panel-body">
+            <ul class="score-list" id="highScoreList">
+              <li><span>🍦 Bad Ice-Cream 2</span> <strong id="hs-badicecream2">0</strong></li>
+              <li><span>🔥💧 Ateş ve Su</span> <strong id="hs-atesvesu">0</strong></li>
+              <li><span>🚀 Uzay İstila</span> <strong id="hs-uzay">0</strong></li>
+              <li><span>🏎️ Otoban Makas</span> <strong id="hs-araba">0</strong></li>
+              <li><span>🧱 Tuğla Kırıcı</span> <strong id="hs-tugla">0</strong></li>
+              <li><span>🐍 Süper Yılan</span> <strong id="hs-yilan">0</strong></li>
+            </ul>
+            <button id="resetScoresBtn" class="mini-btn">Skorları Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="box-panel">
+          <div class="panel-header">📊 SİTE İSTATİSTİKLERİ</div>
+          <div class="panel-body stats-box">
+            <p>🟢 Çevrimiçi Oyuncu: <strong>2.340</strong></p>
+            <p>🎮 Toplam Oyun: <strong>6 (Oynanabilir)</strong></p>
+            <p>⚡ Flash Motoru: <strong>Ruffle + Flash 8</strong></p>
+            <div class="visitor-counter">
+              <span>ZİYARETÇİ SAYACI</span>
+              <div class="digits">00854912</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-panel ad-banner">
+          <div class="panel-header">📢 ORİJİNAL SWF BİLGİSİ</div>
+          <div class="panel-body">
+            <p><strong>Bad Ice-Cream 2 (Nitrome)</strong></p>
+            <p>Orijinal <code>bad-ice-cream-2.swf</code> dosyası siteye gömüldü! Çift tıklayıp <code>index.html</code> açıldığında bile CORS hatası olmadan Ruffle ile birebir orijinal SWF çalışır.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Orta & Sağ Alan: Oyun Vitrini veya Aktif Flash Oynatıcı -->
+      <section class="content-area">
+        <!-- Oyun Oynatıcı Penceresi (Başlangıçta gizli) -->
+        <div id="playerSection" class="player-box hidden">
+          <div class="player-top-bar">
+            <div class="player-title-group">
+              <button id="backToHomeBtn" class="retro-btn orange">⬅ Oyunlara Dön</button>
+              <h2 id="activeGameTitle">Oyun Adı</h2>
+              <span id="activeGameBadge" class="badge">2 Kişilik</span>
+            </div>
+            <div class="player-actions">
+              <button id="loadSwfBtn" class="retro-btn hidden" title="Bilgisayarındaki .swf dosyasını seç">📂 SWF Dosyası Seç</button>
+              <input type="file" id="swfFileInput" accept=".swf" class="hidden" />
+              <button id="theaterBtn" class="retro-btn">🖥️ Sinema Modu</button>
+              <button id="fullscreenBtn" class="retro-btn">⛶ Tam Ekran</button>
+            </div>
+          </div>
+
+          <!-- Sahte Flash Yükleniyor Ekranı + Canvas + Ruffle SWF Alanı -->
+          <div class="flash-stage" id="flashStage">
+            <div id="preloaderScreen" class="preloader-screen">
+              <div class="flash-logo-fake">
+                <span class="f-icon">f</span> Macromedia Flash Player 8 / Ruffle
+              </div>
+              <div class="loading-bar-outer">
+                <div class="loading-bar-inner" id="loadingBar"></div>
+              </div>
+              <p id="loadingText">Oyun Yükleniyor... %0</p>
+              <button id="startFlashBtn" class="play-now-big hidden">▶ OYUNA BAŞLA</button>
+            </div>
+
+            <div id="ruffleContainer" class="ruffle-container hidden"></div>
+            <canvas id="gameCanvas" width="640" height="440" class="hidden"></canvas>
+          </div>
+
+          <div class="player-bottom-bar">
+            <div class="controls-info" id="gameControlsText">
+              <strong>Kontroller:</strong> Yön Tuşları / WASD ile hareket et.
+            </div>
+            <div class="current-score-box">
+              Anlık Skor: <span id="liveScore">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oyun Listesi Vitrini -->
+        <div id="catalogSection">
+          <div class="section-bar">
+            <h2 id="catalogHeading">🔥 POPÜLER FLASH OYUNLAR</h2>
+            <span class="sub-note">Oynamak istediğin oyunun üzerine tıkla!</span>
+          </div>
+
+          <div class="games-grid" id="gamesGrid">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alt Bilgi -->
+    <footer class="portal-footer">
+      <p><strong>FLASH KUTUSU</strong> © 2006-2026 - Tüm Hakları Saklıdır. En iyi 1024x768 çözünürlükte görüntülenir.</p>
+      <p>Klasör içi çalıştırılabilir sürüm • Orijinal .SWF dosyaları için Ruffle emülatör desteği içerir!</p>
+    </footer>
+  </div>
+
+  <!-- Ruffle Flash Emülatörü (İnternet varsa orijinal .swf dosyalarını çalıştırır, yoksa yerleşik motora geçer) -->
+  <script src="https://unpkg.com/@ruffle-rs/ruffle" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@ruffle-rs/ruffle';document.head.appendChild(s);"></script>
+  <script src="oyunlar/bad_ice_cream_2_data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

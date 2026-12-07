@@ -1,0 +1,9 @@
+# FLASH KUTUSU - Orijinal Bad Ice-Cream 2 Entegreli Sürüm
+
+1. ZIP dosyasını bilgisayarınızda bir klasöre çıkartın.
+2. Klasörün içindeki `index.html` dosyasına çift tıklayarak tarayıcınızda açın.
+
+## Uyumluluk ve Çalışma Mimarisi
+- **Doğrudan Çift Tıklama (`file://`) Uyumluluğu:** Tarayıcıların yerel dosyalarda `fetch()` ile `.swf` okumasını engelleyen CORS kısıtlamasını aşmak için gönderdiğiniz orijinal `bad_ice_cream_2.swf` dosyası hem `oyunlar/bad-ice-cream-2.swf` olarak klasöre eklendi hem de `oyunlar/bad_ice_cream_2_data.js` içerisine ikili veri (Base64 -> `Uint8Array`) olarak gömüldü.
+- **Ruffle Flash Emülatörü:** `Bad Ice-Cream 2` oyununa tıklayıp **OYUNA BAŞLA** dediğinizde Ruffle motoru üzerinden orijinal Nitrome SWF dosyası doğrudan başlatılır.
+- **Çevrimdışı Yedek:** Ruffle CDN'e erişilemeyen tamamen çevrimdışı bir ortamda açılırsa oyun otomatik olarak yerleşik HTML5 Canvas sürümüne geçer.
